@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title><style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:22px;
+  animation:float 6s linear infinite;
+  opacity:.7;
+}
+
+@keyframes float{
+  from{transform:translateY(0);} 
+  to{transform:translateY(-110vh);} 
+}
+
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:25px;
+  max-width:360px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+  animation:fade .6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.9);} 
+  to{opacity:1;transform:scale(1);} 
+}
+
+.hidden{display:none;}
+
+input{
+  padding:12px;
+  width:85%;
+  border-radius:12px;
+  border:1px solid #ddd;
+  font-size:16px;
+  text-align:center;
+}
+
+button{
+  margin-top:18px;
+  padding:12px 22px;
+  border:none;
+  border-radius:14px;
+  background:#ff4b6e;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:hover{transform:scale(1.07);} 
+
+img{
+  width:100%;
+  border-radius:18px;
+  margin-top:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+/* Shake animation */
+.shake{animation:shake .35s;} 
+
+@keyframes shake{
+  25%{transform:translateX(-5px);} 
+  50%{transform:translateX(5px);} 
+  75%{transform:translateX(-5px);} 
+}
+
+/* Kiss buttons */
+.kiss-buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:15px;
+}
+
+#yesBtn{
+  background:#ff2e63;
+}
+
+#noBtn{
+  background:#888;
+}
+
+</style></head><body><div id="hearts"></div><!-- PASSWORD --><div class="card" id="step1">
+<h2>Unlock the Surprise ❤️</h2>
+<p><strong>What is our anniversary date?</strong></p>
+<input id="password" placeholder="Type answer...">
+<br>
+<button onclick="checkPassword()">Unlock</button>
+<p id="error" style="color:red"></p>
+</div><!-- PHOTO --><div class="card hidden" id="step2">
+<head>
+  <title>inserting an image</title>
+</head>
+<body>
+  <img src="applestore.png" alt="applestore">
+</body>
+
+<button onclick="next('step2','step3')">Next ➜</button>
+</div><!-- PARAGRAPH --><div class="card hidden" id="step3">
+<h2>A Special Message 💕</h2>
+<p>
+Spending time together creates memories that stay forever. 
+The small laughs, shared moments, and support make life brighter.
+Wishing you a very Happy Valentine's Day filled with happiness and positivity.
+</p>
+<button onclick="next('step3','step4')">Continue ➜</button>
+</div><!-- KISS PAGE --><div class="card hidden" id="step4">
+<h2>One Question🤭😁</h2>
+<p>Can I get a sweet kiss?</p><div class="kiss-buttons">
+<button id="yesBtn" onclick="growYes()">Yes ❤️</button>
+<button id="noBtn" onclick="shrinkNo()">No 😄</button>
+</div>
+</div><!-- FINAL --><div class="card hidden" id="step5">
+<h2>Happy Valentine's Day 💖</h2>
+<p>Thank you for being such an important part of my life.You make everything feel lighter just by being around.
+I’m really grateful for you, always.I LOVEE YOUUU 😘😘😘😘😘 !</p>
+</div><script>
+
+/* floating hearts */
+setInterval(()=>{
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.style.left=Math.random()*100+'vw';
+ heart.innerHTML='❤️';
+ heart.style.fontSize=(Math.random()*20+15)+'px';
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+},400);
+
+function checkPassword(){
+ const input=document.getElementById('password');
+ const val=input.value.toLowerCase().trim();
+ 
+ if(val==='14 dec'||val==='14 december'){
+   next('step1','step2');
+ }else{
+   document.getElementById('error').innerText='Wrong answer 😅 Try again!';
+   input.classList.add('shake');
+   setTimeout(()=>input.classList.remove('shake'),350);
+ }
+}
+
+function next(current,next){
+ document.getElementById(current).classList.add('hidden');
+ document.getElementById(next).classList.remove('hidden');
+}
+
+let yesSize=1;
+let noSize=1;
+
+function growYes(){
+ yesSize+=0.25;
+ noSize-=0.15;
+ 
+ document.getElementById('yesBtn').style.transform=`scale(${yesSize})`;
+ document.getElementById('noBtn').style.transform=`scale(${Math.max(noSize,.4)})`;
+ 
+ if(yesSize>2){
+   next('step4','step5');
+ }
+}
+
+function shrinkNo(){
+ growYes();
+}
+
+</script></body>
+</html>
